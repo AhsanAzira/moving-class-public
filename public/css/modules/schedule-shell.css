@@ -1,0 +1,483 @@
+.week-panel.pdf-exporting .excel-actions-heading,
+.week-panel.pdf-exporting .excel-actions {
+    display: none !important;
+}
+
+/* === Schedule system === */
+:root {
+    --teal-dark: #0c5955;
+    --teal: #0e6e68;
+    --teal-soft: #e8f4f2;
+    --amber: #c97a2b;
+    --amber-soft: #fff3e7;
+    --success: #21795a;
+    --danger: #b65d58;
+    --ink: #1f2d35;
+    --ink-soft: #65737c;
+    --ink-faint: #8e9ba2;
+    --border: #e5eaed;
+}
+
+body {
+    background: var(--bg);
+    color: var(--ink);
+}
+
+.app-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    row-gap: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #edf1f2;
+}
+
+.app-actions>.week-switch,
+.app-actions>.header-options,
+.app-actions>.topbar-fixed-actions {
+    display: flex;
+    align-items: center;
+    margin: 0;
+}
+
+.app-actions>.week-switch,
+.app-actions>.header-options {
+    flex: 0 0 190px;
+    width: 190px;
+    min-width: 190px;
+}
+
+.app-actions>.prodi-rombel-switch {
+    margin-left: 8px;
+}
+
+.semester-switch {
+    position: relative;
+    flex: 0 0 198px;
+    width: 198px;
+    min-width: 198px;
+    margin: 0 0 0 8px;
+}
+
+.semester-switch-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 48px;
+    padding: 6px 11px;
+    color: #25363e;
+    background: #fff;
+    border: 1px solid #dfe7e9;
+    border-radius: 9px;
+    box-shadow: none;
+    text-align: left;
+    transition: border-color 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
+}
+
+.semester-switch-toggle:hover,
+.semester-switch.show .semester-switch-toggle {
+    border-color: #9dc9c3;
+}
+
+.semester-switch-toggle:focus-visible {
+    outline: 3px solid rgba(14, 110, 104, 0.18);
+    outline-offset: 2px;
+}
+
+.semester-switch-icon {
+    display: grid;
+    flex: 0 0 32px;
+    width: 32px;
+    height: 32px;
+    place-items: center;
+    color: #0e6e68;
+    background: #eaf5f3;
+    border-radius: 7px;
+    font-size: 1rem;
+}
+
+.semester-switch-label {
+    display: flex;
+    flex: 1 1 auto;
+    min-width: 0;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.semester-switch-label small {
+    color: #849199;
+    font-size: 0.58rem;
+    font-weight: 800;
+    letter-spacing: 0.09em;
+    line-height: 1;
+}
+
+.semester-switch-label strong {
+    overflow: hidden;
+    color: #25363e;
+    font-size: 0.82rem;
+    font-weight: 700;
+    line-height: 1.25;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.semester-switch-chevron {
+    color: #74838a;
+    font-size: 0.72rem;
+    transition: transform 140ms ease;
+}
+
+.semester-switch.show .semester-switch-chevron {
+    transform: rotate(180deg);
+}
+
+.semester-switch-toggle[aria-expanded="true"] .semester-switch-chevron {
+    transform: rotate(180deg);
+}
+
+.admin-manual-dialog {
+    max-width: min(1100px, calc(100vw - 32px));
+}
+
+.admin-manual-body {
+    height: min(76vh, 850px);
+    min-height: 300px;
+    padding: 0;
+}
+
+.admin-manual-preview {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.admin-manual-missing {
+    display: flex;
+    height: 100%;
+    min-height: 300px;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 12px;
+    padding: 24px;
+    color: var(--ink-soft);
+    text-align: center;
+}
+
+.admin-manual-missing>i {
+    color: var(--danger);
+    font-size: 2.5rem;
+}
+
+.admin-manual-missing p {
+    max-width: 560px;
+    margin: 0;
+}
+
+.admin-manual-missing code {
+    color: var(--teal-dark);
+}
+
+.semester-switch-menu {
+    width: 100%;
+    min-width: 220px;
+    margin-top: 7px !important;
+    padding: 9px;
+    border: 1px solid #e4ebed;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(24, 34, 41, 0.1);
+}
+
+.semester-switch-menu-title {
+    padding: 3px 8px 8px;
+    color: #839198;
+    font-size: 0.64rem;
+    font-weight: 800;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+}
+
+.semester-switch-menu form+form {
+    margin-top: 4px;
+}
+
+.semester-switch-option {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    min-height: 42px;
+    padding: 6px 8px;
+    color: #405159;
+    background: #fff;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-align: left;
+    transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease;
+}
+
+.semester-switch-option:hover {
+    color: #155d57;
+    background: #f4f9f8;
+}
+
+.semester-switch-option.active {
+    color: #155d57;
+    background: #eef7f5;
+    border-color: #dcece9;
+}
+
+.semester-switch-option:focus-visible {
+    outline: 3px solid rgba(14, 110, 104, 0.18);
+    outline-offset: 1px;
+}
+
+.semester-switch-option-icon {
+    display: grid;
+    flex: 0 0 28px;
+    width: 28px;
+    height: 28px;
+    place-items: center;
+    color: #0e6e68;
+    background: #eaf5f3;
+    border-radius: 8px;
+    font-size: 0.9rem;
+}
+
+.semester-switch-option-check {
+    margin-left: auto;
+    color: #0e6e68;
+    font-size: 1rem;
+}
+
+.semester-calendar-notice {
+    margin: 8px 4px;
+    color: var(--ink-soft);
+    font-size: 0.85rem;
+}
+
+.semester-empty-state {
+    padding: clamp(48px, 10vh, 120px) 24px;
+    text-align: center;
+    color: var(--ink-soft);
+}
+
+.semester-empty-state>i {
+    color: var(--teal);
+    font-size: 2rem;
+}
+
+.semester-empty-state h2 {
+    margin: 14px 0 6px;
+    color: var(--ink);
+    font-size: 1.2rem;
+    font-weight: 800;
+}
+
+.semester-empty-state p {
+    margin: 0;
+}
+
+.semester-calendar-form {
+    width: min(100%, 360px);
+    margin: 24px auto 0;
+    text-align: left;
+}
+
+.header-calendar-form {
+    width: 100%;
+    margin: 12px 0 0;
+    padding: 12px 4px 2px;
+    border-top: 1px solid var(--border);
+}
+
+.header-calendar-form .field-label,
+.header-calendar-form .text-muted {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.72rem;
+}
+
+.header-calendar-form .field-label {
+    color: var(--ink);
+    font-weight: 700;
+}
+
+.header-calendar-form .form-control {
+    min-height: 40px;
+}
+
+.header-calendar-form .text-muted {
+    margin-top: 7px;
+    color: var(--ink-soft) !important;
+    line-height: 1.4;
+}
+
+.header-calendar-form>.btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.app-actions>.all-prodi-switch+.week-switch {
+    margin-left: 8px;
+}
+
+.app-actions>.student-week-switch+.student-header-options {
+    margin-left: 8px;
+}
+
+.app-actions>.topbar-fixed-actions {
+    flex-basis: auto;
+    justify-content: flex-end;
+    padding-top: 0;
+    margin-left: auto;
+}
+
+.header-options {
+    flex: none;
+}
+
+.header-options-menu {
+    width: min(340px, calc(100vw - 32px));
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 12px 28px rgba(24, 34, 41, 0.14);
+}
+
+.header-options-title {
+    padding: 2px 4px 9px;
+    color: var(--ink-faint);
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.header-options-menu>.btn,
+.header-options-menu>form,
+.header-options-menu>form .btn {
+    width: 100%;
+}
+
+.header-options-menu>.btn,
+.header-options-menu>form {
+    margin-top: 7px;
+}
+
+.header-options-menu>.btn {
+    text-align: left;
+}
+
+.header-search-button {
+    color: var(--ink-soft);
+    border-color: var(--border);
+}
+
+.header-search-button:hover {
+    color: var(--teal-dark);
+    border-color: #c8d8d8;
+    background: #f6fbfa;
+}
+
+.header-options-menu .course-search {
+    width: 100%;
+    margin-top: 7px;
+}
+
+.header-options-menu .course-search input {
+    width: 100%;
+}
+
+.btn-auto {
+    background: #fff7ed;
+    color: #a95f22;
+    border: 1px solid #f0d5b7;
+    font-weight: 700;
+}
+
+.room-search {
+    position: relative;
+}
+
+.room-search-modal {
+    width: 100%;
+}
+
+.room-search-modal input,
+.room-search-modal select {
+    flex: 1 1 150px;
+    width: auto;
+    min-width: 0;
+    padding-right: 2.25rem;
+}
+
+.room-search-modal input[type="search"] {
+    flex-basis: 220px;
+}
+
+.room-search-trigger {
+    white-space: nowrap;
+}
+
+.room-search input,
+.room-search select {
+    width: 132px;
+}
+
+.room-search input[type="search"] {
+    width: 170px;
+}
+
+.course-search {
+    min-height: 38px;
+    padding: 0 10px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--teal);
+}
+
+.course-search i {
+    font-size: 0.9rem;
+}
+
+.course-search input {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: auto;
+    padding: 0 26px 0 2px;
+    border: 0;
+    background: transparent;
+}
+
+.course-search input::-webkit-search-cancel-button {
+    margin-right: 0;
+    cursor: pointer;
+}
+
+.course-search input:focus {
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+}
+
+.btn-search {
+    background: var(--teal);
+    color: #fff;
+    border: 1px solid var(--teal);
+}
+
+.btn-search:hover {
+    background: var(--teal-dark);
+    color: #fff;
+}

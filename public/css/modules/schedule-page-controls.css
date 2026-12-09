@@ -1,0 +1,564 @@
+.room-search-results {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    z-index: 10;
+    width: 300px;
+    max-height: 220px;
+    overflow-y: auto;
+    padding: 6px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    box-shadow: 0 10px 24px rgba(31, 45, 53, 0.14);
+}
+
+.room-search-item {
+    display: block;
+}
+
+.auto-week {
+    min-width: 125px;
+    border-color: #f0d5b7;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: #8a551f;
+}
+
+.room-grid tbody tr.hour-row {
+    height: 96px;
+}
+
+.room-grid tbody td,
+.room-grid tbody th {
+    height: 96px;
+}
+
+.room-cell {
+    position: relative;
+    height: 96px;
+    min-width: 168px;
+    padding: 0;
+    background: #fff;
+    vertical-align: top !important;
+    overflow: hidden;
+}
+
+.schedule-card {
+    position: absolute;
+    left: 1px;
+    right: 1px;
+    top: calc(1px + (var(--event-offset, 0) * 1.6px));
+    height: max(6px, calc((var(--event-duration, 100) * 1.6px) - 2px));
+    z-index: 20;
+    margin: 0;
+    border: 1px solid #d6e8e4;
+    border-radius: 8px;
+    background: #edf5f3;
+    padding: 8px 8px 7px;
+    text-align: left;
+    color: var(--ink);
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    box-shadow: none;
+    cursor: default;
+    overflow: hidden;
+}
+
+.schedule-card:hover {
+    transform: none;
+    border-color: #9dc9c3;
+}
+
+.schedule-card .schedule-course {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    max-height: calc(1.25em * 2);
+    overflow: hidden;
+}
+
+.cell-break {
+    background: #f5f6f7 !important;
+    cursor: not-allowed;
+}
+
+.break-time {
+    background: #f5f6f7 !important;
+}
+
+.break-slot {
+    position: absolute;
+    inset: 0;
+    z-index: 50;
+    min-height: 136px;
+    padding: 10px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink-soft);
+    background: #e9edef;
+    border: 1px solid #d7dfe2;
+    pointer-events: none;
+}
+
+.room-grid tbody .room-cell:has(.break-slot) {
+    z-index: 40;
+}
+
+.break-slot span {
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.break-slot small {
+    margin-top: 2px;
+    font-size: 0.6rem;
+}
+
+.schedule-scroll,
+.room-grid,
+.room-grid tbody,
+.room-grid tbody tr,
+.room-grid tbody td {
+    overflow: visible;
+}
+
+@media (max-width: 900px) {
+
+    .room-col,
+    .room-cell {
+        min-width: 154px;
+        width: 154px;
+    }
+}
+
+.schedule-scroll {
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+.schedule-day-switch {
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--border);
+    scrollbar-width: thin;
+}
+
+.schedule-day-link {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    min-width: 6.5rem;
+    padding: 0.55rem 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    color: var(--ink);
+    text-decoration: none;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.schedule-day-link small {
+    color: var(--ink-soft);
+    font-size: 0.75rem;
+}
+
+.schedule-day-link:hover,
+.schedule-day-link:focus-visible,
+.schedule-day-link.active {
+    border-color: var(--teal);
+    background: var(--teal-soft);
+}
+
+.schedule-day-link:focus-visible {
+    outline: 3px solid rgba(14, 110, 104, 0.25);
+    outline-offset: 2px;
+}
+
+.room-grid tbody td {
+    position: relative;
+    z-index: 1;
+    overflow: visible;
+}
+
+.room-grid tbody td:has(.schedule-card) {
+    z-index: 30;
+}
+
+.schedule-card {
+    will-change: top, left;
+}
+
+.room-grid tbody tr.hour-row {
+    height: 8px;
+    line-height: 8px;
+}
+
+.room-grid tbody td,
+.room-grid tbody th {
+    height: 8px;
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+.room-grid tbody .time-hour-cell {
+    position: sticky;
+    left: 0;
+    width: 82px;
+    min-width: 82px;
+    max-width: 82px;
+    height: 96px;
+    padding: 8px 8px 0;
+    z-index: 50 !important;
+    vertical-align: top !important;
+    text-align: center;
+    line-height: 1.2;
+    background: #fff;
+}
+
+.room-grid tbody .time-hour-cell span {
+    display: block;
+    font-family: "Open Sans", ui-sans-serif, system-ui, sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.room-grid thead .time-col {
+    z-index: 70 !important;
+}
+
+.room-grid tbody .room-cell {
+    height: 8px;
+    min-height: 8px;
+    padding: 0;
+    overflow: visible;
+}
+
+.room-grid tbody td {
+    border-bottom-color: transparent;
+    box-shadow: none !important;
+}
+
+.room-grid tbody tr.hour-mark>td {
+    border-bottom-color: transparent;
+    border-top-color: transparent;
+}
+
+.room-grid tbody tr.half-hour-mark>td {
+    border-top-color: transparent;
+}
+
+.room-grid tbody tr:first-child>td {
+    border-top-color: transparent;
+}
+
+.room-grid tbody tr.friday-break-row>td,
+.room-grid tbody .time-hour-cell.break-time {
+    border-color: #e9edef !important;
+    background: #e9edef !important;
+}
+
+.room-grid tbody .time-hour-cell.break-time {
+    border-color: var(--border) !important;
+    background: #fff !important;
+}
+
+.room-grid tbody .break-slot {
+    height: 136px;
+    border: 0;
+}
+
+.break-slot-empty {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.btn-print {
+    display: inline-flex;
+    align-items: center;
+    height: 44px;
+    padding: 0 16px;
+    border-radius: 14px;
+    border: 1px solid var(--teal);
+    background: #fff;
+    color: var(--teal);
+    font-weight: 700;
+    font-size: 0.88rem;
+    white-space: nowrap;
+    transition:
+        background 0.15s ease,
+        color 0.15s ease;
+}
+
+.btn-print:hover {
+    background: var(--teal);
+    color: #fff;
+}
+
+.btn-print:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.pdf-capture-mode .schedule-scroll {
+    overflow: visible !important;
+}
+
+.pdf-capture-mode .room-grid {
+    width: max-content !important;
+}
+
+.pdf-capture-mode .week-head,
+.pdf-capture-mode .room-grid thead th,
+.pdf-capture-mode .time-col {
+    position: static !important;
+}
+
+.pdf-room-table {
+    border-collapse: collapse;
+    background: #fff;
+    font-family: "Open Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+.pdf-room-table th,
+.pdf-room-table td {
+    border: 1px solid #e0e5e9;
+}
+
+.pdf-room-name {
+    width: 170px;
+    min-width: 170px;
+    max-width: 170px;
+    padding: 8px 10px;
+    text-align: left;
+    background: #f7fafb;
+    vertical-align: middle;
+}
+
+.pdf-room-name strong {
+    display: block;
+    font-family: "Open Sans", ui-sans-serif, system-ui, sans-serif;
+    font-size: 12px;
+    color: #182229;
+}
+
+.pdf-room-name span {
+    display: block;
+    font-size: 10px;
+    color: #5c6b76;
+    margin-top: 2px;
+}
+
+.pdf-hour-head {
+    width: 96px;
+    min-width: 96px;
+    padding: 8px 4px;
+    text-align: center;
+    background: #f7fafb;
+    font-family: "Open Sans", ui-sans-serif, system-ui, sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: #182229;
+}
+
+.pdf-room-track {
+    position: relative;
+    padding: 0;
+    height: 68px;
+    background-image: repeating-linear-gradient(to right,
+            #e7edef 0,
+            #e7edef 1px,
+            transparent 1px,
+            transparent 96px);
+}
+
+.pdf-event {
+    position: absolute;
+    top: 6px;
+    bottom: 6px;
+    border: 1px solid #d6e8e4;
+    border-radius: 6px;
+    background: #edf5f3;
+    padding: 6px 8px;
+    box-sizing: border-box;
+    overflow: hidden;
+    font-size: 10.5px;
+    line-height: 1.25;
+    color: #182229;
+}
+
+.pdf-event.pdf-event-over {
+    border-color: #f1cfcc;
+    background: #fff3f1;
+}
+
+.pdf-event strong {
+    display: block;
+    font-size: 11px;
+    margin-bottom: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.pdf-event small {
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #5c6b76;
+}
+
+.pdf-break-block {
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #e9edef;
+    border: 1px solid #d7dfe2;
+    border-radius: 6px;
+    font-size: 10px;
+    color: #5c6b76;
+}
+
+.app-actions .week-switch:first-of-type .week-switch-toggle {
+    min-width: 200px;
+}
+
+.app-actions .week-switch:first-of-type .week-switch-value strong,
+.app-actions .week-switch:first-of-type .week-switch-value {
+    font-weight: 700;
+}
+
+@media (max-width: 1400px) {
+    .app-actions .week-switch:first-of-type .week-switch-toggle {
+        min-width: 0;
+    }
+}
+
+.app-actions .header-options-toggle {
+    min-width: 0;
+    min-width: 190px;
+    min-height: 42px;
+    color: var(--ink);
+    background: #fcfdfd;
+    border: 1px solid var(--border);
+}
+
+.schedule-print-heading,
+.schedule-print-table {
+    display: none;
+}
+
+@media print {
+    @page {
+        size: A4 landscape;
+        margin: 12mm;
+    }
+
+    body.schedule-print-preview {
+        min-height: 0;
+        padding: 0;
+        background: #fff !important;
+        color: #182229 !important;
+        font-size: 8pt;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .schedule-print-preview .app-shell {
+        width: 100%;
+        max-width: none;
+        padding: 0;
+        border: 0;
+        background: #fff !important;
+        box-shadow: none;
+    }
+
+    .schedule-print-preview .app-topbar,
+    .schedule-print-preview .alert,
+    .schedule-print-preview .stat-row,
+    .schedule-print-preview .toolbar-row,
+    .schedule-print-preview .master-summary,
+    .schedule-print-preview .week-panel,
+    .schedule-print-preview .modal,
+    .schedule-print-preview .schedule-print-preview-hidden {
+        display: none !important;
+    }
+
+    .schedule-print-preview .schedule-print-heading {
+        display: block;
+        margin-bottom: 12px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #cbd5d9;
+        break-after: avoid;
+    }
+
+    .schedule-print-heading>span {
+        color: #526a70;
+        font-size: 7pt;
+        font-weight: 700;
+        letter-spacing: .08em;
+    }
+
+    .schedule-print-heading h1 {
+        margin: 3px 0;
+        color: #182229;
+        font-size: 18pt;
+        font-weight: 800;
+    }
+
+    .schedule-print-heading p {
+        margin: 2px 0;
+        color: #526a70;
+        font-size: 9pt;
+    }
+
+    .schedule-print-preview .schedule-print-table {
+        display: block;
+    }
+
+    .schedule-print-table table {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: auto;
+        color: #182229;
+        font-size: 7.5pt;
+    }
+
+    .schedule-print-table thead {
+        display: table-header-group;
+    }
+
+    .schedule-print-table th,
+    .schedule-print-table td {
+        padding: 5px 6px;
+        border: 1px solid #cbd5d9;
+        text-align: left;
+        vertical-align: top;
+    }
+
+    .schedule-print-table th {
+        background: #eaf2f1 !important;
+        color: #155e59;
+        font-size: 7pt;
+        font-weight: 700;
+        text-transform: uppercase;
+    }
+
+    .schedule-print-table tr {
+        break-inside: avoid;
+    }
+}

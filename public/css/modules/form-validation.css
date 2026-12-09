@@ -1,0 +1,135 @@
+.form-validation-tooltip {
+    position: fixed;
+    z-index: 2100;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: max-content;
+    max-width: min(
+        320px,
+        calc(
+            100vw - env(safe-area-inset-left, 0px) -
+                env(safe-area-inset-right, 0px) - 24px
+        )
+    );
+    padding: 9px 12px 9px 9px;
+    border: 1px solid #dce2e4;
+    border-radius: 9px;
+    background: #fff;
+    color: #344148;
+    box-shadow: 0 5px 18px rgba(28, 42, 48, 0.18);
+    font-size: 0.88rem;
+    line-height: 1.4;
+    pointer-events: none;
+    animation: form-validation-tooltip-in 0.14s ease-out;
+}
+
+.form-validation-tooltip[hidden] {
+    display: none;
+}
+
+.form-validation-tooltip::before,
+.form-validation-tooltip::after {
+    position: absolute;
+    left: var(--form-validation-arrow-left, 18px);
+    width: 0;
+    height: 0;
+    border-right: 8px solid transparent;
+    border-left: 8px solid transparent;
+    content: "";
+}
+
+.form-validation-tooltip::before {
+    top: -8px;
+    border-bottom: 8px solid #dce2e4;
+}
+
+.form-validation-tooltip::after {
+    top: -7px;
+    border-bottom: 8px solid #fff;
+}
+
+.form-validation-tooltip.opens-above::before {
+    top: auto;
+    bottom: -8px;
+    border-top: 8px solid #dce2e4;
+    border-bottom: 0;
+}
+
+.form-validation-tooltip.opens-above::after {
+    top: auto;
+    bottom: -7px;
+    border-top: 8px solid #fff;
+    border-bottom: 0;
+}
+
+.form-validation-tooltip-icon {
+    display: grid;
+    flex: 0 0 25px;
+    width: 25px;
+    height: 25px;
+    place-items: center;
+    border-radius: 6px;
+    background: #e87524;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 800;
+}
+
+.form-validation-tooltip-message {
+    overflow-wrap: anywhere;
+}
+
+.form-control.is-invalid,
+.form-select.is-invalid,
+.form-check-input.is-invalid {
+    border-color: #df8b5d !important;
+    box-shadow: 0 0 0 2px rgba(223, 139, 93, 0.12) !important;
+}
+
+.custom-select-control.is-invalid .custom-select-button,
+.custom-date-control.is-invalid .custom-date-button {
+    border-color: #df8b5d;
+    box-shadow: 0 0 0 2px rgba(223, 139, 93, 0.12);
+}
+
+html[data-theme="dark"] .form-validation-tooltip {
+    border-color: #46545b;
+    background: #202e35;
+    color: #e6edf0;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.32);
+}
+
+html[data-theme="dark"] .form-validation-tooltip::before {
+    border-bottom-color: #46545b;
+}
+
+html[data-theme="dark"] .form-validation-tooltip::after {
+    border-bottom-color: #202e35;
+}
+
+html[data-theme="dark"] .form-validation-tooltip.opens-above::before {
+    border-top-color: #46545b;
+}
+
+html[data-theme="dark"] .form-validation-tooltip.opens-above::after {
+    border-top-color: #202e35;
+}
+
+@keyframes form-validation-tooltip-in {
+    from {
+        opacity: 0;
+        transform: translateY(-3px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .form-validation-tooltip {
+        animation: none;
+    }
+}

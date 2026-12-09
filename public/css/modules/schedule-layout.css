@@ -1,0 +1,642 @@
+.week-head {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    background: #fff;
+}
+
+.badge-soft {
+    background: #f2f6f7;
+    color: #6c7a82;
+    padding: 7px 10px;
+    border-radius: 999px;
+    font-size: var(--font-size-xs);
+    font-weight: 700;
+}
+
+.day-section {
+    border-top: 1px solid var(--border);
+}
+
+.day-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 18px;
+    background: #fbfcfc;
+    font-weight: 800;
+    font-size: var(--font-size-base);
+}
+
+.day-title small {
+    color: var(--ink-faint);
+    font-weight: 600;
+    font-size: var(--font-size-xs);
+}
+
+.schedule-scroll {
+    overflow-x: auto;
+    overflow-y: hidden;
+    border-top: 1px solid var(--border);
+    display: block;
+    min-height: 170px;
+}
+
+.excel-table-wrap {
+    overflow-x: auto;
+    background: #fff;
+}
+
+.excel-jadwal {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 900px;
+    table-layout: fixed;
+}
+
+.excel-jadwal th,
+.excel-jadwal td {
+    border: 1px solid var(--border);
+    padding: 10px 12px;
+    vertical-align: middle;
+    text-align: left;
+    font-size: var(--font-size-sm);
+}
+
+.excel-jadwal-numbered th:first-child,
+.excel-jadwal-numbered td:first-child {
+    width: 72px;
+    white-space: nowrap;
+}
+
+.excel-jadwal-availability th:first-child,
+.excel-jadwal-availability td:first-child {
+    width: 140px;
+    white-space: nowrap;
+}
+
+.excel-jadwal-availability th:nth-child(5),
+.excel-jadwal-availability td:nth-child(5) {
+    text-align: center;
+}
+
+.excel-jadwal thead th {
+    background: #edf7f4;
+    color: var(--teal-dark);
+    font-size: var(--font-size-xs);
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-align: center;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.excel-jadwal tbody tr:nth-child(even) {
+    background: #fbfcfd;
+}
+
+.excel-jadwal tbody tr:hover {
+    background: #f3faf7;
+}
+
+.excel-jadwal td strong {
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.excel-time-cell {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.excel-edit-schedule {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+}
+
+.excel-delete-schedule {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+}
+
+.excel-actions-heading,
+.excel-actions {
+    width: 108px;
+    text-align: center !important;
+    white-space: nowrap;
+}
+
+.excel-actions {
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+}
+
+.excel-actions .btn {
+    margin: 2px;
+}
+
+.excel-empty {
+    padding: 24px 16px;
+    text-align: center;
+    color: var(--ink-soft);
+    font-weight: 600;
+}
+
+.room-grid {
+    display: table;
+    border-collapse: collapse;
+    border-spacing: 0;
+    min-width: max-content;
+    width: 100%;
+}
+
+.room-grid th,
+.room-grid td {
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.room-grid thead th {
+    background: #f7fafb;
+    position: sticky;
+    top: 0;
+    z-index: 60;
+}
+
+.room-grid thead .time-col {
+    text-align: center;
+}
+
+.time-col {
+    position: sticky;
+    left: 0;
+    z-index: 4 !important;
+    width: 82px;
+    min-width: 82px;
+    max-width: 82px;
+    background: #fff !important;
+}
+
+.room-col {
+    min-width: 168px;
+    width: 168px;
+    padding: 9px 10px;
+    text-align: center;
+    color: var(--ink-soft);
+}
+
+.room-col strong {
+    display: block;
+    color: var(--ink);
+    font-family: "Open Sans", ui-sans-serif, system-ui, sans-serif;
+    font-size: 0.8125rem;
+}
+
+.room-col span {
+    display: block;
+    margin-top: 2px;
+    font-size: var(--font-size-xs);
+    color: var(--ink-faint);
+}
+
+.time-cell {
+    padding: 10px 8px;
+    text-align: center;
+    vertical-align: middle !important;
+}
+
+.time-cell span,
+.time-cell small {
+    text-align: center;
+}
+
+.time-cell span {
+    display: block;
+    font-family: "Open Sans", ui-sans-serif, system-ui, sans-serif;
+    font-size: var(--font-size-xs);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.time-cell small {
+    color: var(--ink-faint);
+    font-size: 0.75rem;
+}
+
+.room-cell {
+    height: 105px;
+    min-width: 168px;
+    padding: 5px;
+    background: #fff;
+    vertical-align: middle;
+}
+
+.schedule-card {
+    width: 100%;
+    height: 100%;
+    border: 1px solid #d6e8e4;
+    border-radius: 8px;
+    background: #eaf5f3;
+    padding: 8px 8px 7px;
+    text-align: left;
+    color: var(--ink);
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    box-shadow: none;
+}
+
+.schedule-card:hover {
+    border-color: #9dc9c3;
+}
+
+.schedule-card[data-status]::after {
+    content: attr(data-status);
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    bottom: 7px;
+    z-index: 3;
+    padding: 4px 6px;
+    border-radius: 5px;
+    background: rgba(25, 42, 46, 0.92);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(4px);
+    transition:
+        opacity 0.15s ease,
+        transform 0.15s ease;
+}
+
+.schedule-card[data-status]:hover::after {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.schedule-card.card-finished {
+    border-color: #d2dadd;
+    background: #e8edef;
+    color: #56656d;
+}
+
+.schedule-card.card-finished:hover {
+    border-color: #c2cdd1;
+}
+
+.schedule-card.card-running {
+    background: #fff8e8;
+}
+
+.schedule-card.student-other-schedule {
+    border-color: #d2dadd;
+    background: #e8edef;
+    color: #75838a;
+}
+
+.schedule-card.student-other-schedule:hover {
+    border-color: #c2cdd1;
+}
+
+.schedule-card.schedule-card-blocked {
+    cursor: not-allowed;
+    background: #fff8e8;
+}
+
+.room-cell.cell-blocked {
+    background: repeating-linear-gradient(
+        45deg,
+        #f3f0ee,
+        #f3f0ee 6px,
+        #ece7e4 6px,
+        #ece7e4 12px
+    );
+    cursor: not-allowed;
+}
+
+.schedule-card.card-locked {
+    cursor: not-allowed;
+    opacity: 0.85;
+}
+
+.schedule-card.card-locked:active {
+    cursor: not-allowed;
+}
+
+.blocked-slot {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    color: #c9a48a;
+    font-size: 1rem;
+    opacity: 0.7;
+}
+
+.room-cell.cell-blocked:hover .blocked-slot {
+    opacity: 1;
+}
+
+.schedule-card.over-capacity {
+    background: #fff0ef;
+}
+
+.schedule-course {
+    font-weight: 800;
+    font-size: 0.8rem;
+    line-height: 1.25;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    max-height: calc(1.25em * 2);
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.schedule-card small {
+    font-size: 0.75rem;
+    color: #63747a;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.schedule-card .schedule-prodi,
+.schedule-card .schedule-time {
+    color: #315f63;
+    font-weight: 700;
+}
+
+.schedule-card .schedule-time {
+    font-variant-numeric: tabular-nums;
+}
+
+.excel-jadwal td .excel-schedule-status:not([hidden]) {
+    display: block;
+    color: #56656d;
+    font-weight: 700;
+}
+
+.excel-jadwal td .excel-schedule-status[hidden] {
+    display: none;
+}
+
+.schedule-card small i {
+    color: var(--teal);
+}
+
+.week-switch {
+    position: relative;
+    width: 190px;
+    min-width: 190px;
+    display: flex;
+    align-items: center;
+}
+
+.week-switch-toggle {
+    width: 100%;
+    min-height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border: 1px solid var(--border);
+    color: var(--ink);
+    background: #fcfdfd;
+    font: inherit;
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 9px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition:
+        border-color 0.15s ease,
+        box-shadow 0.15s ease,
+        background 0.15s ease;
+}
+
+.week-switch-toggle:hover,
+.week-switch.is-open .week-switch-toggle {
+    border-color: var(--teal);
+    background: #fff;
+}
+
+.week-switch-toggle:focus-visible {
+    outline: 0;
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px rgba(14, 110, 104, 0.13);
+}
+
+.week-switch-value {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.week-switch-value i {
+    color: var(--teal);
+    font-size: 0.95rem;
+}
+
+.week-switch-chevron {
+    color: var(--ink-soft);
+    flex: none;
+    transition: transform 0.18s ease;
+}
+
+.week-switch.is-open .week-switch-chevron {
+    transform: rotate(180deg);
+}
+
+.week-switch-menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    z-index: 120;
+    display: none;
+    min-width: 100%;
+    max-height: 280px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    margin-top: 2px;
+    padding: 6px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: 0 12px 24px rgba(24, 34, 41, 0.14);
+}
+
+.week-switch.is-open .week-switch-menu {
+    display: grid;
+    gap: 2px;
+}
+
+.week-switch-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    text-align: left;
+    color: var(--ink-soft);
+    text-decoration: none;
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    padding: 9px 10px;
+    border-radius: 8px;
+}
+
+.week-switch-btn:hover,
+.week-switch-btn.active {
+    background: var(--teal-soft);
+    color: var(--teal-dark);
+}
+
+.week-switch-btn.active {
+    box-shadow: none;
+}
+
+.wa-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    color: #25d366;
+    font-size: 2rem;
+    line-height: 1;
+    text-decoration: none;
+}
+
+.wa-link:hover,
+.wa-link:focus-visible {
+    color: #128c7e;
+}
+
+.room-booking-link {
+    color: var(--teal);
+}
+
+.room-booking-link:hover,
+.room-booking-link:focus-visible {
+    color: var(--teal-dark, #128c7e);
+}
+
+.wa-link--locked,
+.wa-link--locked:hover,
+.wa-link--locked:focus-visible {
+    color: #9aa7ab;
+    cursor: not-allowed;
+}
+
+.week-switch-btn i {
+    color: var(--teal);
+    font-size: 0.95rem;
+}
+
+#editScheduleModal #editScheduleForm {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+}
+
+#editScheduleModal #editScheduleForm .modal-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+#editScheduleModal #editScheduleForm .modal-footer {
+    flex-shrink: 0;
+}
+
+#scheduleActionsModal .schedule-actions-dialog {
+    height: min(620px, calc(100vh - 3.5rem));
+    height: min(620px, calc(100dvh - 3.5rem));
+    min-height: 0;
+    transform: none;
+    transition: none;
+}
+
+#masterModal .master-modal-dialog {
+    height: min(720px, calc(100vh - 3.5rem));
+    height: min(720px, calc(100dvh - 3.5rem));
+    min-height: 0;
+    transform: none;
+    transition: none;
+}
+
+#scheduleActionsModal .schedule-actions-dialog .modal-content {
+    height: 100%;
+    min-height: 0;
+}
+
+#masterModal .master-modal-dialog .modal-content {
+    height: 100%;
+    min-height: 0;
+}
+
+#scheduleActionsModal .modal-header,
+#scheduleActionsModal .schedule-mode-bar,
+#masterModal .master-modal-header {
+    flex: 0 0 auto;
+}
+
+#scheduleActionsModal .schedule-add-panel,
+#scheduleActionsModal .schedule-delete-panel {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+}
+
+#scheduleActionsModal .schedule-add-panel > .modal-body,
+#scheduleActionsModal .schedule-delete-panel > .modal-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+#scheduleActionsModal .schedule-delete-panel > .modal-body {
+    align-content: flex-start;
+}
+
+#scheduleActionsModal .schedule-add-panel > .modal-footer,
+#scheduleActionsModal .schedule-delete-panel > .modal-footer {
+    flex: 0 0 auto;
+    min-height: 76px;
+}
+
+.master-summary {
+    margin-bottom: 40px;
+}
+
+.master-modal {
+    border: 0;
+    border-radius: 16px;
+    overflow: hidden;
+}

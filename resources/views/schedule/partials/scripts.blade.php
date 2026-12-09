@@ -1,0 +1,28 @@
+<script type="application/json" id="schedule-data">
+    {!! json_encode([
+        'prodi' => $prodi,
+        'rombel' => $rombel,
+        'masterRombel' => $allRombel,
+        'mataKuliah' => $mata_kuliah,
+        'dosen' => $dosen,
+        'masterDosen' => $masterDosen,
+        'mkDosen' => $mkDosenMap,
+        'slotTimes' => $slotTimes,
+        'autoRoute' => route('schedule.auto'),
+        'nextWeekStart' => $weeks[1]['startDate'] ?? null,
+        'dropRoute' => route('schedule.drop'),
+        'deleteBase' => url('/jadwal/hapus'),
+        'availabilityRoute' => route('schedule.availability'),
+        'activeWeekStart' => $activeWeekStart->toDateString(),
+        'activeDayDate' => $activeDayDate,
+        'semesterStarts' => $semesterMulai,
+        'activeSemester' => $activeSemester,
+        'weekStarts' => array_column($weeks, 'startDate'),
+        'scheduleIndexBase' => route('schedule.index'),
+        'activeWeekLabel' => $activeWeek ? $activeWeek['label'] . ' - ' . $activeWeek['rangeLabel'] : null,
+        'ruangan' => $ruangan,
+        'blockedRoomIds' => $blockRoomIds,
+        'bulkDeleteSuccess' => (bool) session('bulk_delete_success'),
+        'bulkDeleteError' => session('bulk_delete_error'),
+    ], JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT) !!}
+</script>

@@ -1,0 +1,648 @@
+#confirmModal {
+    z-index: 1065;
+}
+
+.master-modal-header {
+    align-items: flex-start;
+    padding: 22px 24px 18px;
+    border-bottom: 1px solid var(--border);
+}
+
+.modal-header .btn-close {
+    display: grid;
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    place-items: center;
+}
+
+.modal-footer > .btn {
+    display: inline-flex;
+    min-height: 40px;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.master-modal-subtitle {
+    margin: 5px 0 0;
+    color: var(--ink-soft);
+    font-size: var(--font-size-xs);
+}
+
+.master-modal-body {
+    display: flex;
+    flex: 1 1 auto;
+    min-height: 0;
+    flex-direction: column;
+    padding: 20px 24px 24px;
+    overflow: hidden;
+}
+
+.master-import-toolbar {
+    display: flex;
+    flex: 0 0 auto;
+    justify-content: flex-end;
+    margin-bottom: 12px;
+}
+
+.master-import-toolbar .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    gap: 6px;
+}
+
+.master-import-panel {
+    margin-bottom: 18px;
+}
+
+.master-import-panel-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #f8fafb;
+}
+
+.master-import-form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.master-import-form .form-control {
+    width: min(340px, 38vw);
+}
+
+@media (max-width: 575.98px) {
+    .master-import-panel-content,
+    .master-import-form {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .master-import-form .form-control {
+        width: 100%;
+    }
+}
+
+.master-mode-bar {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 14px 16px;
+    margin-bottom: 18px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #f8fafb;
+}
+
+.master-mode-bar strong {
+    display: block;
+    margin-top: 3px;
+    font-size: var(--font-size-sm);
+}
+
+.master-mode-kicker {
+    color: var(--ink-faint);
+    font-size: var(--font-size-xs);
+    font-weight: 800;
+    letter-spacing: 0.1em;
+}
+
+.master-mode-buttons {
+    display: flex;
+    gap: 6px;
+}
+
+.master-mode-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 40px;
+    padding: 8px 13px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: #fff;
+    color: var(--ink-soft);
+    font-size: var(--font-size-xs);
+    font-weight: 700;
+}
+
+.master-mode-btn:hover,
+.master-mode-btn.active {
+    border-color: var(--teal);
+    background: var(--teal);
+    color: #fff;
+}
+
+.master-mode-btn.master-mode-danger:hover,
+.master-mode-btn.master-mode-danger.active {
+    border-color: var(--danger);
+    background: var(--danger);
+}
+
+.master-tabs {
+    display: flex;
+    flex: 0 0 52px;
+    height: 52px;
+    align-items: center;
+    gap: 5px;
+    padding-bottom: 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.master-tabs .nav-link {
+    display: inline-flex;
+    min-height: 40px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    color: var(--ink-soft);
+    font-size: var(--font-size-xs);
+    font-weight: 700;
+}
+
+.master-tabs .nav-link:hover {
+    background: var(--teal-soft);
+    color: var(--teal-dark);
+}
+
+.master-tabs .nav-link.active {
+    background: var(--teal);
+    color: #fff;
+}
+
+.master-tab-content {
+    flex: 1 1 0;
+    min-height: 0;
+    padding-top: 20px;
+    overflow-y: auto;
+}
+
+.master-section-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.master-section-heading h6 {
+    margin: 3px 0 0;
+    font-size: 1rem;
+}
+
+.master-help {
+    max-width: 340px;
+    color: var(--ink-soft);
+    font-size: var(--font-size-xs);
+    text-align: right;
+}
+
+.master-form,
+.master-delete-panel {
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #fff;
+}
+
+.master-form .form-control,
+.master-form .form-select,
+.master-delete-panel .form-select {
+    min-height: 42px;
+}
+
+.master-multi-select {
+    min-height: 92px !important;
+}
+
+.master-submit {
+    min-height: 40px;
+    font-weight: 700;
+}
+
+.master-danger-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 14px;
+    margin-bottom: 18px;
+    border: 1px solid #f0c8c5;
+    border-radius: 10px;
+    background: var(--danger-soft);
+    color: #87332f;
+}
+
+.master-danger-box i {
+    padding-top: 1px;
+    font-size: 1.2rem;
+}
+
+.master-danger-box strong {
+    display: block;
+    font-size: var(--font-size-xs);
+}
+
+.master-danger-box p {
+    margin: 3px 0 0;
+    color: #9a514c;
+    font-size: var(--font-size-xs);
+}
+
+@media (max-width: 700px) {
+    .master-modal-body,
+    .master-modal-header {
+        padding-right: 16px;
+        padding-left: 16px;
+    }
+
+    .master-mode-bar,
+    .master-section-heading {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .master-mode-buttons {
+        width: 100%;
+    }
+
+    .master-mode-btn {
+        flex: 1;
+        justify-content: center;
+    }
+
+    .master-help {
+        max-width: none;
+        text-align: left;
+    }
+
+    .master-tabs {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+    }
+
+    .master-tabs .nav-link {
+        white-space: nowrap;
+    }
+}
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.summary-grid div {
+    padding: 12px;
+    background: #f7f9fa;
+    border-radius: 10px;
+}
+
+.summary-grid strong {
+    display: block;
+    font-size: 1.2rem;
+}
+
+.summary-grid span {
+    color: var(--ink-faint);
+    font-size: 0.8125rem;
+}
+
+.plus-inline {
+    color: var(--teal);
+}
+
+.capacity-hint {
+    font-size: 0.78rem;
+    padding: 9px 11px;
+    border-radius: 9px;
+    background: #f7fafb;
+    color: #617078;
+}
+
+.capacity-hint.bad {
+    background: #fff0ef;
+    color: #a74d4a;
+}
+
+.detail-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.detail-list div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+}
+
+.detail-list span {
+    color: var(--ink-faint);
+    font-size: 0.8125rem;
+}
+
+.detail-list strong {
+    font-size: 0.8125rem;
+    text-align: right;
+}
+
+.event-modal-all-prodi .modal-footer {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+}
+
+.event-modal-all-prodi .modal-footer:has(#btnEditEvent[hidden]) {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.event-modal-all-prodi .modal-footer > .btn {
+    display: inline-flex;
+    width: 100%;
+    margin: 0;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    min-width: 0;
+    min-height: 42px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+    transition:
+        background-color 0.15s ease,
+        border-color 0.15s ease,
+        color 0.15s ease;
+}
+
+.event-modal-all-prodi #btnEditEvent {
+    border-color: var(--teal);
+    background: var(--teal);
+    color: #fff;
+}
+
+.event-modal-all-prodi #btnEditEvent:hover {
+    border-color: var(--teal-dark);
+    background: var(--teal-dark);
+    color: #fff;
+}
+
+.event-modal-all-prodi #btnDeleteEvent {
+    border: 1px solid #e3344d;
+    background: #e3344d;
+    color: #fff;
+    text-decoration: none;
+}
+
+.event-modal-all-prodi #btnDeleteEvent:hover {
+    border-color: #c92b43;
+    background: #c92b43;
+    color: #fff;
+}
+
+.nav-pills .nav-link {
+    font-weight: 700;
+    color: var(--ink-soft);
+}
+
+.nav-pills .nav-link.active {
+    background: var(--teal);
+}
+
+@media (max-width: 900px) {
+    .app-topbar,
+    .toolbar-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .app-topbar-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .app-topbar-tools {
+        width: 100%;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .public-topbar-tools {
+        width: auto;
+        align-items: flex-end;
+        justify-content: flex-start;
+        gap: 6px;
+        margin-left: auto;
+    }
+
+    .topbar-fixed-actions {
+        flex-wrap: wrap;
+        justify-content: flex-end;
+    }
+
+    .app-brand-text h1,
+    .app-brand-text p {
+        white-space: normal;
+    }
+
+    .app-actions {
+        width: 100%;
+    }
+
+    .summary-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .week-switch {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    .app-actions > .prodi-rombel-switch {
+        margin-left: 0;
+    }
+
+    .app-actions > .all-prodi-switch + .week-switch {
+        margin-left: 0;
+    }
+
+    .app-actions > .student-week-switch + .student-header-options {
+        margin-left: 0;
+    }
+
+    .week-switch-btn {
+        flex: 0 0 auto;
+        text-align: center;
+    }
+}
+
+.auto-week {
+    min-width: 125px;
+    border-color: #f0d5b7;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: #8a551f;
+}
+
+/* === Schedule grid: hourly rows, 5-minute drop precision === */
+.room-grid tbody tr.hour-row {
+    height: 96px;
+}
+
+.room-grid tbody td,
+.room-grid tbody th {
+    height: 96px;
+}
+
+.room-cell {
+    position: relative;
+    height: 96px;
+    min-width: 168px;
+    padding: 0;
+    background: #fff;
+    vertical-align: top !important;
+    overflow: hidden;
+}
+
+.schedule-card {
+    position: absolute;
+    left: 1px;
+    right: 1px;
+    top: calc(1px + (var(--event-offset, 0) * 1.6px));
+    height: max(6px, calc((var(--event-duration, 100) * 1.6px) - 2px));
+    z-index: 20;
+    margin: 0;
+    border: 1px solid #d6e8e4;
+    border-radius: 8px;
+    background: #eaf5f3;
+    padding: 8px 8px 7px;
+    text-align: left;
+    color: var(--ink);
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    box-shadow: none;
+    cursor: default;
+    overflow: hidden;
+}
+
+.schedule-card:hover {
+    transform: none;
+    border-color: #9dc9c3;
+}
+
+.schedule-card .schedule-course {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    max-height: calc(1.25em * 2);
+    overflow: hidden;
+}
+
+.cell-break {
+    background: #f5f6f7 !important;
+    cursor: not-allowed;
+}
+
+.break-time {
+    background: #f5f6f7 !important;
+}
+
+.break-slot {
+    position: absolute;
+    inset: 0;
+    z-index: 50;
+    min-height: 136px;
+    padding: 10px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink-soft);
+    background: #e9edef;
+    border: 1px solid #d7dfe2;
+    pointer-events: none;
+}
+
+.room-grid tbody .room-cell:has(.break-slot) {
+    z-index: 40;
+}
+
+.break-slot span {
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.break-slot small {
+    margin-top: 2px;
+    font-size: 0.75rem;
+}
+
+/* Event cards extend across subsequent hourly rows; keep the grid itself visible. */
+.schedule-scroll,
+.room-grid,
+.room-grid tbody,
+.room-grid tbody tr,
+.room-grid tbody td {
+    overflow: visible;
+}
+
+@media (max-width: 900px) {
+    .room-col,
+    .room-cell {
+        min-width: 154px;
+        width: 154px;
+    }
+}
+
+/* Keep the room strip horizontally scrollable; cells/cards may visually extend over adjacent hour rows. */
+.schedule-scroll {
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+.room-grid tbody td {
+    position: relative;
+    z-index: 1;
+    overflow: visible;
+}
+
+.room-grid tbody td:has(.schedule-card) {
+    z-index: 30;
+}
+
+.schedule-card {
+    will-change: top, left;
+}
+
+/* The data grid is 5-minute precise; only the time labels remain hourly. */
+.room-grid tbody tr.hour-row {
+    height: 8px;
+    line-height: 8px;
+}
+
+.room-grid tbody td,
+.room-grid tbody th {
+    height: 8px;
+    padding-top: 0;
+    padding-bottom: 0;
+}
